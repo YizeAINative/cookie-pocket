@@ -1,0 +1,87 @@
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; color: #233d36; background: #f5f7f3; font-size: 13px; }
+* { box-sizing: border-box; }
+body { width: 460px; margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; transition: background .15s; }
+button:disabled { opacity: .5; cursor: wait; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #c2a15f; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.topbar { display: flex; align-items: center; gap: 11px; padding: 24px 22px 20px; }
+.brand-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: #fff9e8; background: #284e40; font-size: 28px; }
+h1 { font-size: 19px; letter-spacing: -.6px; margin: 0 0 4px; }
+.topbar p { margin: 0; font-size: 11px; color: #77847c; }
+.local-badge { margin-left: auto; display: flex; align-items: center; gap: 5px; color: #567160; font-size: 10px; white-space: nowrap; }
+.local-badge i { width: 5px; height: 5px; border-radius: 50%; background: #568562; }
+main { padding: 0 22px; }
+.target-card { border: 1px solid #e0e5db; border-radius: 14px; padding: 17px; background: #fff; box-shadow: 0 3px 10px #254c3304; }
+.section-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-weight: 600; }
+.text-button { border: 0; background: none; color: #567763; padding: 3px 0; font-size: 11px; }
+.text-button:hover { color: #142e22; text-decoration: underline; }
+input[type=text], input[type=search] { width: 100%; padding: 11px 12px; border: 1px solid #dce3d8; border-radius: 7px; background: #fcfdfb; color: #233d36; }
+#url { font-family: Consolas, monospace; font-size: 13px; }
+input::placeholder { color: #929d94; }
+.hint { font-size: 10px; color: #78847b; line-height: 1.7; margin: 9px 0 12px; }
+.target-actions, .export-actions { display: flex; gap: 8px; }
+.primary, .secondary { min-height: 37px; padding: 9px 14px; border-radius: 7px; font-weight: 500; border: 1px solid transparent; }
+.primary { background: #284e40; color: #fff; flex: 1; }
+.primary:hover { background: #1a3d30; }
+.primary span { float: right; }
+.secondary { background: #f5f7f1; color: #3f5c48; border-color: #e0e6d9; }
+.secondary:hover { background: #e9eee2; }
+#status { padding: 13px 2px; font-size: 11px; line-height: 1.6; color: #667a6c; overflow-wrap: anywhere; }
+#status[data-tone=error] { color: #a1432c; }
+.result-heading { display: flex; justify-content: space-between; align-items: center; }
+h2 { font-size: 14px; margin: 0; }
+#count { font-size: 11px; background: #e4ebdf; padding: 2px 7px; border-radius: 5px; margin-left: 5px; }
+.toggle { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #68786b; cursor: pointer; }
+input[type=checkbox] { accent-color: #284e40; }
+.scope { font-size: 10px; color: #78847b; overflow-wrap: anywhere; line-height: 1.5; margin: 7px 0 12px; }
+#search { padding: 9px 11px; font-size: 11px; margin-bottom: 10px; background: #fff; }
+.cookie-list { max-height: 240px; overflow-y: auto; padding-right: 3px; margin-bottom: 12px; }
+.cookie-card { border: 1px solid #e0e5db; background: #fff; border-radius: 9px; padding: 11px 12px; margin-bottom: 7px; }
+.cookie-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.cookie-name { font: 600 12px Consolas, monospace; overflow-wrap: anywhere; }
+.copy-one { flex-shrink: 0; }
+.cookie-value { display: block; margin: 7px 0; padding: 7px 8px; background: #f5f7f3; border-radius: 4px; font: 11px/1.6 Consolas, monospace; color: #677c6c; overflow-wrap: anywhere; white-space: pre-wrap; max-height: 85px; overflow-y: auto; user-select: text; }
+.cookie-meta { font-size: 10px; color: #879085; line-height: 1.7; overflow-wrap: anywhere; }
+.cookie-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { font: 9px Consolas, monospace; padding: 3px 5px; background: #edf2e8; color: #64805f; border-radius: 3px; }
+.empty-state { padding: 19px 0 27px; text-align: center; }
+.empty-icon { display: inline-grid; place-items: center; height: 43px; width: 43px; color: #89a081; background: #eaf0e3; border-radius: 12px; font-size: 23px; margin-bottom: 12px; }
+.empty-state h2 { font-size: 13px; color: #58705a; }
+.empty-state p { font-size: 11px; color: #879282; line-height: 1.8; margin-bottom: 0; }
+.settings { border-top: 1px solid #e1e6dc; padding: 13px 0 4px; font-size: 11px; color: #7c897c; }
+summary { cursor: pointer; }
+.settings p { line-height: 1.8; }
+.permission-heading, .permission-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+.permission-row span { overflow-wrap: anywhere; }
+.permission-row button { flex-shrink: 0; color: #9b6049; }
+footer { display: flex; justify-content: space-between; padding: 16px 22px; font-size: 9px; letter-spacing: 1px; color: #9aa393; }
+
+/* Browser action popups are capped at 600 CSS pixels in height. */
+@media (max-height: 650px) {
+  .topbar { padding-top: 15px; padding-bottom: 14px; }
+  .target-card { padding: 14px; }
+  .hint { margin-top: 7px; margin-bottom: 9px; }
+  .cookie-list { max-height: clamp(56px, calc(100vh - 480px), 112px); }
+  .scope { max-height: 30px; overflow-y: auto; }
+  footer { padding-top: 12px; padding-bottom: 12px; }
+}
+
+.floating-mode { width: 100%; }
+.floating-mode .topbar { gap: 9px; padding: 16px 18px; }
+.floating-mode .topbar .local-badge { display: none; }
+.floating-mode h1 { font-size: 17px; }
+.floating-mode main { padding: 0 18px; }
+#floating-controls { display: flex; gap: 3px; margin-left: auto; }
+.window-button { border: 0; background: transparent; color: #728475; border-radius: 6px; width: 27px; height: 28px; padding: 0; font-size: 20px; }
+.window-button:hover { background: #e2eadd; color: #284e40; }
+#hide-floating:hover { background: #f5e4df; color: #a1432c; }
+@media (max-width: 390px) {
+  .floating-mode .topbar { gap: 6px; padding-inline: 12px; }
+  .floating-mode .brand-icon { width: 32px; height: 32px; font-size: 23px; }
+  .floating-mode h1 { font-size: 14px; }
+  .floating-mode .topbar p { display: none; }
+  .floating-mode main { padding-inline: 12px; }
+  .floating-mode .primary, .floating-mode .secondary { padding-inline: 9px; font-size: 11px; }
+}

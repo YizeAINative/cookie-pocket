@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Pocket · Cookie 助手",
+  "version": "1.1.0",
+  "incognito": "split",
+  "description": "输入网址，查看、复制和导出当前浏览器中的 Cookie。按网站授权，本地处理。",
+  "minimum_chrome_version": "120",
+  "permissions": ["cookies", "activeTab", "scripting", "storage", "clipboardWrite"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "显示 / 隐藏 Cookie 悬浮球"
+  },
+  "background": { "service_worker": "background.js" },
+  "web_accessible_resources": [{ "resources": ["popup.html"], "matches": ["http://*/*", "https://*/*"] }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}
